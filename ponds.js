@@ -51,6 +51,17 @@ export const paidPonds=[
  reviewEvidence:'https://www.youtube.com/watch?v=YZ5CT8waC98',
  images:[]
 },
+
+{
+ id:'gills-sembawang',name:'Gills Fishing (Sembawang)',region:'North',area:'Sembawang',address:'43 Admiralty Road West (outside SAF Yacht Club), Singapore 759962',category:'Saltwater fishing + prawning',type:'saltwater',access:'Public listing; verify',phone:'+65 9121 7577',website:'https://www.facebook.com/gills.fishing',priceUrl:'https://baktao.blogspot.com/2024/08/singapore-fishing-paypond-locations.html',photoGallery:'https://www.google.com/maps/search/?api=1&query=Gills%20Fishing%2043%20Admiralty%20Road%20West%20Singapore',reviewSource:'https://www.google.com/maps/search/?api=1&query=Gills%20Fishing%20Sembawang',
+ headline:'Sembawang pay pond with fishing and prawning listings. Confirm the active fish pond and session policy before arriving.',
+ prices:[{label:'Fishing session',amount:'Call for latest rate',origin:'unknown',note:'No reliable current rate for the Sembawang site verified from the operator'}],
+ guidance:['Check the Sembawang address carefully: older Gills material refers to a different former Punggol site.','Confirm current fishing hours, pond type, bait/lure restrictions and whether rod rental is available.','Review fish release announcements directly with the local operator.'],
+ reviewPositive:'Public listings describe a casual, no-frills fishing and prawning setting.',
+ reviewCaution:'Angler reports vary on catch rates and service; fishing costs and access are not operator-verified here.',
+ reviewEvidence:'https://www.google.com/maps/search/?api=1&query=Gills%20Fishing%2043%20Admiralty%20Road%20West',
+ images:[]
+},
 {
  id:'aunty-pond',name:"Auntie’s Pond (Neo Tiew)",region:'North',area:'Kranji / Lim Chu Kang',address:'291 Neo Tiew Crescent, Singapore 718903',category:'Saltwater pay pond',type:'saltwater',access:'Access/rates to confirm',phone:'+65 6792 1318',website:'https://baktao.blogspot.com/2024/08/singapore-fishing-paypond-locations.html',priceUrl:'https://baktao.blogspot.com/2024/08/singapore-fishing-paypond-locations.html',photoGallery:'https://www.lemon8-app.com/@ayie.lostarz/7597140862123917844?region=sg',reviewSource:'https://www.lemon8-app.com/@ayie.lostarz/7597140862123917844?region=sg',
  headline:'Private-style pay pond in Neo Tiew; confirm whether visitor access is open to non-members.',
