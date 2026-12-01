@@ -1,0 +1,27 @@
+name: Pay-pond price and review audit
+on:
+  schedule:
+    # First and fifteenth of each month at 09:00 Singapore time (01:00 UTC).
+    - cron: '0 1 1,15 * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/pond-audit.mjs'
+      - '.github/workflows/pond-audit.yml'
+permissions:
+  contents: read
+  issues: write
+jobs:
+  editorial-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Review pond pricing sources and create editor checklist
+        run: node scripts/pond-audit.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
