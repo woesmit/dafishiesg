@@ -1,4 +1,4 @@
-import {paidPonds,filterPonds,reviewedOn} from './ponds.js?v=20261201-1';
+import {paidPonds,filterPonds,reviewedOn} from './ponds.js?v=20261201-2';
 const $=id=>document.getElementById(id);
 const escapeHtml=s=>String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 const safeUrl=value=>{try{const url=new URL(value,location.href);return url.protocol==='https:'?url.href:'#';}catch{return '#';}};
@@ -34,8 +34,8 @@ function renderCard(p){
  renderGallery(p)+
  '<div class="pond-rates"><div class="pond-subhead"><h4>Fishing prices</h4><span>'+escapeHtml(extraLabel)+'</span></div>'+prices+'<div class="pond-rate-foot">Editorial review '+escapeHtml(reviewedOn)+(daysSinceReview()>30?' · More than 30 days old: recheck current rates':'')+' · Prices are indicative, may differ for online bookings / holidays, and are not live quotes. <a href="'+escapeHtml(safeUrl(p.priceUrl))+'" target="_blank" rel="noopener noreferrer">Price source ↗</a></div></div>'+
  '<div class="pond-extra"><details><summary>Guidelines & useful tips</summary><ul>'+guidance+'</ul></details><details><summary>Public reviews · highlights & cautions</summary><div class="pond-review"><p><strong>Reported positives:</strong> '+escapeHtml(p.reviewPositive)+'</p><p><strong>Things to check:</strong> '+escapeHtml(p.reviewCaution)+'</p><p><small>Editorial review checked '+escapeHtml(reviewedOn)+'; summaries are not live, scored ratings.</small></p><a href="'+escapeHtml(safeUrl(p.reviewEvidence))+'" target="_blank" rel="noopener noreferrer">Feedback evidence ↗</a> · <a href="'+escapeHtml(safeUrl(reviewsLink(p)))+'" target="_blank" rel="noopener noreferrer">Latest public reviews on Maps ↗</a></div></details></div>';
- article.querySelectorAll('[data-photo-index]').forEach(button=>button.addEventListener('click',()=>showGallery(p,Number(button.dataset.photoIndex))));
- article.querySelectorAll('img').forEach(img=>img.addEventListener('error',()=>{const holder=img.closest('button');if(holder){holder.classList.add('photo-missing');img.style.display='none';const label=holder.querySelector('span');if(label)label.textContent='Open publisher gallery';holder.addEventListener('click',()=>window.open(viewPhotos(p),'_blank','noopener,noreferrer'),{once:true});}}));
+ article.querySelectorAll('[data-photo-index]').forEach(button=>button.addEventListener('click',()=>{if(button.classList.contains('photo-missing')){window.open(viewPhotos(p),'_blank','noopener,noreferrer');return;}showGallery(p,Number(button.dataset.photoIndex));}));
+ article.querySelectorAll('img').forEach(img=>img.addEventListener('error',()=>{const holder=img.closest('button');if(holder){holder.classList.add('photo-missing');img.style.display='none';const label=holder.querySelector('span');if(label)label.textContent='Open publisher gallery';}}));
  return article;
 }
 function render(){
