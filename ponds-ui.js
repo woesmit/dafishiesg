@@ -5,6 +5,13 @@ const safeUrl=value=>{try{const url=new URL(value,location.href);return url.prot
 const mapSearch=p=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.name+', '+p.address);
 const viewPhotos=p=>p.photoGallery||mapSearch(p);
 const reviewsLink=p=>mapSearch(p);
+function daysSinceReview(){
+ const parts=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Singapore',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+ const part=k=>parts.find(x=>x.type===k)?.value;
+ const today=`${part('year')}-${part('month')}-${part('day')}`;
+ return Math.max(0,Math.floor((Date.parse(today+'T00:00:00Z')-Date.parse(reviewedOn+'T00:00:00Z'))/86400000));
+}
+
 let galleryItems=[],galleryIndex=0;
 function renderGallery(p){
  const images=p.images||[];
@@ -25,13 +32,15 @@ function renderCard(p){
  '<p class="pond-location"><strong>Location</strong> '+escapeHtml(p.address)+'</p>'+
  '<div class="pond-actions"><a href="'+escapeHtml(safeUrl(mapSearch(p)))+'" target="_blank" rel="noopener noreferrer">Directions ↗</a><a href="'+escapeHtml(safeUrl(p.website))+'" target="_blank" rel="noopener noreferrer">Operator / listing ↗</a>'+(p.phone?'<a href="tel:'+escapeHtml(p.phone.replace(/[^+\d]/g,''))+'">Call venue</a>':'')+'</div>'+
  renderGallery(p)+
- '<div class="pond-rates"><div class="pond-subhead"><h4>Fishing prices</h4><span>'+escapeHtml(extraLabel)+'</span></div>'+prices+'<div class="pond-rate-foot">Checked '+escapeHtml(reviewedOn)+' · Prices are indicative, may differ for online bookings / holidays, and are not live quotes. <a href="'+escapeHtml(safeUrl(p.priceUrl))+'" target="_blank" rel="noopener noreferrer">Price source ↗</a></div></div>'+
+ '<div class="pond-rates"><div class="pond-subhead"><h4>Fishing prices</h4><span>'+escapeHtml(extraLabel)+'</span></div>'+prices+'<div class="pond-rate-foot">Editorial review '+escapeHtml(reviewedOn)+(daysSinceReview()>30?' · More than 30 days old: recheck current rates':'')+' · Prices are indicative, may differ for online bookings / holidays, and are not live quotes. <a href="'+escapeHtml(safeUrl(p.priceUrl))+'" target="_blank" rel="noopener noreferrer">Price source ↗</a></div></div>'+
  '<div class="pond-extra"><details><summary>Guidelines & useful tips</summary><ul>'+guidance+'</ul></details><details><summary>Public reviews · highlights & cautions</summary><div class="pond-review"><p><strong>Reported positives:</strong> '+escapeHtml(p.reviewPositive)+'</p><p><strong>Things to check:</strong> '+escapeHtml(p.reviewCaution)+'</p><p><small>Editorial review checked '+escapeHtml(reviewedOn)+'; summaries are not live, scored ratings.</small></p><a href="'+escapeHtml(safeUrl(p.reviewEvidence))+'" target="_blank" rel="noopener noreferrer">Feedback evidence ↗</a> · <a href="'+escapeHtml(safeUrl(reviewsLink(p)))+'" target="_blank" rel="noopener noreferrer">Latest public reviews on Maps ↗</a></div></details></div>';
  article.querySelectorAll('[data-photo-index]').forEach(button=>button.addEventListener('click',()=>showGallery(p,Number(button.dataset.photoIndex))));
  article.querySelectorAll('img').forEach(img=>img.addEventListener('error',()=>{const holder=img.closest('button');if(holder){holder.classList.add('photo-missing');img.style.display='none';const label=holder.querySelector('span');if(label)label.textContent='Open publisher gallery';holder.addEventListener('click',()=>window.open(viewPhotos(p),'_blank','noopener,noreferrer'),{once:true});}}));
  return article;
 }
 function render(){
+ const updated=document.querySelector('.pond-updated');
+ if(updated)updated.textContent=daysSinceReview()>30?'Editorial review '+reviewedOn+' · Review due':'Editorial review · '+reviewedOn;
  const matches=filterPonds(paidPonds,{query:$('pond-search').value,type:$('pond-type').value});
  $('pond-count').textContent=matches.length+' venue'+(matches.length===1?'':'s')+' shown';
  $('pond-cards').replaceChildren();
@@ -60,3 +69,4 @@ $('pond-gallery-prev').addEventListener('click',()=>{const p=paidPonds.find(x=>x
 $('pond-gallery-next').addEventListener('click',()=>{const p=paidPonds.find(x=>x.id===$('pond-gallery-dialog').dataset.pond);if(p&&galleryIndex<galleryItems.length-1){galleryIndex++;updateGallery(p);}});
 $('pond-gallery-dialog').addEventListener('click',event=>{if(event.target===$('pond-gallery-dialog'))event.target.close();});
 render();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)render();});
