@@ -1,0 +1,71 @@
+/* Paid-pond discovery is intentionally separate from official public-water fishing zones. */
+.site-nav{display:flex;align-items:center;gap:8px;padding:12px 5%;max-width:1600px;margin:auto;overflow-x:auto;scrollbar-width:thin}
+.site-nav a{white-space:nowrap;text-decoration:none;font-size:12px;font-weight:650;border:1px solid var(--line);color:var(--ink);border-radius:6px;padding:9px 14px;background:#fff;min-height:40px}
+.site-nav a:hover,.site-nav a:focus-visible{background:#e9f0e6;border-color:#acc4ae}
+.pond-section{padding:32px 0 10px}
+.pond-intro{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;margin-bottom:18px}
+.pond-intro h2{font:normal clamp(29px,3.6vw,43px)/1.12 Georgia,serif;letter-spacing:-.7px;margin:0 0 8px;color:var(--ink)}
+.pond-intro p:not(.eyebrow){font-size:13px;color:var(--muted);max-width:650px;margin:0}
+.pond-intro .pond-updated{color:var(--green);font-size:11px;font-weight:700;border:1px solid #d0dbc8;background:#f0f6e8;border-radius:6px;padding:9px 12px}
+.pond-toolbar{display:grid;grid-template-columns:minmax(210px,1fr) minmax(155px,230px) auto;gap:12px;align-items:end;background:#eef4eb;border:1px solid #d9e2d4;padding:15px;border-radius:9px;margin-bottom:8px}
+.pond-toolbar label{margin:0 0 5px;font-size:11px;font-weight:700}
+.pond-toolbar input,.pond-toolbar select{padding:10px 12px;min-height:42px;background:#fff;border:1px solid #cedbcf;border-radius:6px;color:var(--ink);width:100%}
+.pond-reset{height:42px;border:1px solid #a9c6b4;background:white;color:var(--green);font-size:12px;font-weight:700;border-radius:6px;padding:0 16px}
+.pond-count{font-size:12px;color:var(--muted);margin:10px 0 16px}
+.pond-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.pond-card{min-width:0;border:1px solid var(--line);background:#fff;border-radius:11px;padding:20px;box-shadow:0 7px 30px #24453608}
+.pond-card-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pond-card-label{font-size:11px;font-weight:700;color:var(--green)}
+.pond-status{font-size:10px;font-weight:700;border-radius:4px;padding:4px 8px}
+.pond-status.is-confirmed{background:#e8f4e9;color:#265e44}
+.pond-status.is-caution{background:#fff1dd;color:#80581c}
+.pond-card h3{font-size:22px;letter-spacing:-.5px;margin:13px 0 7px;line-height:1.2}
+.pond-description{font-size:12px;color:var(--muted);min-height:38px;margin:0 0 12px}
+.pond-location{font-size:12px;margin:0 0 12px;color:#42544c}
+.pond-location strong{color:var(--ink)}
+.pond-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+.pond-actions a{padding:8px 11px;border-radius:6px;background:#edf4ea;border:1px solid #d3e2d2;color:var(--ink);font-weight:700;text-decoration:none;font-size:11px}
+.pond-actions a:hover{background:#e0eee0}
+.pond-subhead{display:flex;align-items:baseline;justify-content:space-between;gap:9px;flex-wrap:wrap;margin:0 0 9px}
+.pond-subhead h4{font-size:12px;color:var(--ink);margin:0}
+.pond-subhead span{font-size:10px;color:var(--muted)}
+.pond-photos{border-top:1px solid var(--line);padding-top:14px;margin-top:7px}
+.pond-photo-strip{display:flex;gap:8px;overflow-x:auto;padding:0 0 8px;scrollbar-width:thin}
+.pond-photo-tile{position:relative;min-width:128px;height:110px;flex:1;max-width:calc(50% - 4px);background:#e6efdf;border:0;border-radius:6px;overflow:hidden;padding:0;color:#fff;text-align:left;cursor:pointer}
+.pond-photo-tile img{width:100%;height:100%;object-fit:cover;display:block}
+.pond-photo-tile span{display:block;position:absolute;bottom:0;left:0;right:0;background:linear-gradient(transparent,#142c23bc);font-size:10px;padding:18px 7px 6px}
+.pond-photo-tile.photo-missing{background:#e8efdf;color:var(--ink)}
+.pond-gallery-empty{display:flex;gap:13px;align-items:center;background:#f4f7f1;border:1px dashed #c4d2be;border-radius:6px;padding:13px;margin-bottom:8px}
+.pond-gallery-empty>span{font-family:Georgia,serif;font-size:30px;color:#61846e}
+.pond-gallery-empty p{margin:0;color:var(--muted);font-size:11px}
+.pond-text-link{display:inline-block;color:var(--green);font-size:11px;font-weight:650;padding:7px 0}
+.pond-rates{border-top:1px solid var(--line);padding-top:13px;margin-top:8px}
+.pond-fee-row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start;padding:8px 0;border-bottom:1px solid #edf0e9}
+.pond-fee-row strong{display:block;font-size:11px}
+.pond-fee-row small{display:block;color:var(--muted);font-size:10px;line-height:1.45;margin-top:2px}
+.pond-fee-right{text-align:right}
+.pond-fee-right>strong{font-size:12px;color:var(--ink);white-space:nowrap}
+.pond-rate-foot{font-size:10px;color:var(--muted);margin:11px 0 0;line-height:1.6}
+.pond-rate-foot a{font-weight:700;color:var(--green)}
+.pond-extra{margin-top:13px}
+.pond-extra details{border-top:1px solid var(--line);padding:10px 0}
+.pond-extra summary{font-size:12px;font-weight:700;cursor:pointer;color:var(--ink);list-style-position:outside;padding-left:1px}
+.pond-extra ul{padding-left:18px;margin:9px 0 0}
+.pond-extra li,.pond-review p{font-size:11px;color:var(--muted);line-height:1.65;margin:6px 0}
+.pond-review{padding:4px 0}
+.pond-review strong{color:var(--ink)}
+.pond-review a{font-size:11px;font-weight:650;color:var(--green)}
+.pond-caveat{margin:16px 0 0;border-left:3px solid #b78e54;background:#fbf6ed;padding:13px 15px;font-size:11px;color:#615b50;line-height:1.65}
+.pond-no-results{padding:25px;border:1px dashed #c6d6c7;border-radius:7px;color:var(--muted);font-size:13px}
+#pond-gallery-dialog{border:0;border-radius:13px;padding:14px;background:#fff;color:var(--ink);box-shadow:0 25px 80px #0006;width:min(760px,94vw);max-height:92vh}
+#pond-gallery-dialog::backdrop{background:#071c17ce}
+.pond-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:9px}
+.pond-dialog-head strong{font-size:15px}
+.pond-dialog-head button,.pond-gallery-controls button{border:1px solid #cedbcf;border-radius:6px;background:#f5f9f3;color:var(--ink);padding:8px 14px;font-size:12px}
+#pond-gallery-image{display:block;margin:auto;max-width:100%;max-height:62vh;width:auto;height:auto;border-radius:6px;object-fit:contain;background:#eef3e9}
+.pond-gallery-controls{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:10px 0}
+.pond-gallery-controls button:disabled{opacity:.3}
+.pond-gallery-controls span{font-size:11px;text-align:center}
+#pond-gallery-credit{font-size:11px;color:var(--green);font-weight:700}
+@media(max-width:900px){.pond-grid{grid-template-columns:1fr}.pond-card{padding:18px}.pond-description{min-height:0}}
+@media(max-width:650px){.site-nav{padding:9px 5%}.site-nav a{padding:9px 10px;font-size:11px}.pond-intro{display:block}.pond-intro .pond-updated{display:inline-block;margin-top:12px}.pond-toolbar{grid-template-columns:1fr 1fr;gap:9px}.pond-toolbar>div:first-child{grid-column:1/-1}.pond-toolbar .pond-reset{grid-column:1/-1}.pond-section{padding-top:25px}.pond-photo-tile{height:104px;min-width:112px}.pond-fee-row{grid-template-columns:1fr 1fr}}
